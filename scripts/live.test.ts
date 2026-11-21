@@ -168,6 +168,17 @@ assert.equal(
   assert.equal(live.withLive(nl, live.liveFor(payload() as never, "nl")).partners, nl.partners);
 }
 
+// Language of the event, and "save the date" cards that the dashboard has turned into an event.
+{
+  assert.equal(live.toSincEvent(event({ language: "en" }) as never, "nl").language, "en");
+  assert.equal(live.toSincEvent(event() as never, "nl").language, undefined, "older dashboard: no tag");
+  const peek = nl.sneakPeeks[0];
+  if (peek) {
+    const merged = live.withLive(nl, live.liveFor(payload({ events: [event({ id: "x", date: peek.date })] }) as never, "nl"));
+    assert.ok(!merged.sneakPeeks.some((p) => p.date === peek.date), "the card goes once the dashboard has that day");
+  }
+}
+
 // Calendar links.
 {
   const e = { id: "kickoff-2026", title: "Kickoff, SINC", startsAt: "2099-11-12T17:30:00.000Z", endsAt: null, location: "Meir 78; Antwerpen", url: "https://www.sincantwerpen.be/events/kickoff-2026" };

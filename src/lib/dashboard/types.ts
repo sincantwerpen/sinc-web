@@ -33,6 +33,8 @@ export type DashEvent = {
   cancelled: boolean;
   registrationMode: "sinc" | "luma";
   lumaUrl?: string;
+  /** Language the event is held in (tag on the site). Missing on older dashboards: no tag. */
+  language?: "nl" | "en";
   placesLeft: number | null;
   waitlist: boolean;
   ticketTypes: DashTicketType[];

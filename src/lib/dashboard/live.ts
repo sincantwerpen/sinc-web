@@ -91,6 +91,7 @@ export function toSincEvent(e: DashEvent, lang: Lang): SincEvent {
     ticketUrl: luma ?? (opensHere(e) ? `/events/${e.id}#inschrijven` : undefined),
     body,
     upcoming: !e.ended && !e.cancelled,
+    ...(e.language ? { language: e.language } : {}),
     dashboard: e,
   };
 }
@@ -193,8 +194,11 @@ export function withLive(content: Content, live: Live | null): Content {
         })),
       }
     : content.partners;
+  // A "save the date" card goes as soon as the dashboard has an event on that day.
+  const dashDays = new Set(live.events.map((e) => e.dashboard?.date).filter(Boolean));
   const merged: Content = {
     ...content,
+    sneakPeeks: content.sneakPeeks.filter((p) => !dashDays.has(p.date)),
     sincEvents,
     upcomingEvents: upcoming,
     pastEvents: past,
