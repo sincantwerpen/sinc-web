@@ -21,7 +21,7 @@ Website work only. Going live (Vercel, DNS, back-up) is in `GO-LIVE.md`.
 - [ ] Newsletter: change it ("nieuwsbrief anders"): still to clarify what exactly (design of the block on the site,
       the text, or the mails in Flexmail)
 - [ ] Over SINC: a photo of all of us (new group photo, and where on the page). The current group photo still
-      shows Julie Vandenryt, Helena and Ben, who left
+      shows people who left
 - [ ] "SINC in cijfers" on Over SINC: adjust the stats (now 99+ alumni, 60+ events, 4000+ community members)
 - [ ] Community: two "Coming soon..." blocks ("Student ondernemers in de kijker" and "Wil jij ook vermeld
       worden?"). Fill them in or hide them until there is content
@@ -59,7 +59,10 @@ Website work only. Going live (Vercel, DNS, back-up) is in `GO-LIVE.md`.
   English version is missing something
 
 ## Done
-- [x] Events: "Save the date" cards for SINC UP (24 Feb 2027) and ARTS.INC (28 Apr 2027)
+- [x] Team: 16 students now; the number in the texts counts the team list by itself
+- [x] Events: "no events planned" is hidden while there are Save the date cards
+- [x] Partners: new Vlajo logo, Pitchdrive removed (no longer a partner)
+- [x] Events: "Save the date" cards for SINC UP WITH (24 Feb 2027) and ARTS.INC (28 Apr 2027)
 - [x] Events: tag with the event's language (Nederlandstalig / Engelstalig) on every event; BLUEPRINT is English
 - [x] Events: past events leave "Aankomende events" by themselves; BLUEPRINT (2 December, Trix) added as the next event
 - [x] Team: Julie Vandenryt, Helena and Ben Alp Celik removed, Sienna Van de Merlen added as Event Director (17 students now)

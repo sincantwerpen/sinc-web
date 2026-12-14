@@ -412,7 +412,7 @@ export type SneakPeek = {
 };
 
 export const sneakPeeks: SneakPeek[] = [
-  { id: "sinc-up-2027", title: "SINC UP", subtitle: "Dream Big", date: "2027-02-24" },
+  { id: "sinc-up-2027", title: "SINC UP WITH", subtitle: "Dream Big", date: "2027-02-24" },
   { id: "arts-inc-2027", title: "ARTS.INC", subtitle: "Creativiteit & Design Thinking", date: "2027-04-28" },
 ];
 

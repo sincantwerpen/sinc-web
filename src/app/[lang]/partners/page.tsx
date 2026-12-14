@@ -93,7 +93,14 @@ export default async function PartnersPage() {
       <section className="py-12" aria-labelledby="tier-featured">
         <div className="container-x flex flex-col gap-8">
           <TierHead id="tier-featured" eyebrow={tiers.featured.eyebrow} title={tiers.featured.title} />
-          <div className="grid gap-5 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
+          <div
+            className={`grid gap-5 md:grid-cols-2 ${
+              // Two partners fill the row; with more, three next to each other on large screens.
+              partnersPage.featured.length > 2
+                ? "md:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 lg:[&>*:last-child:nth-child(odd)]:col-span-1"
+                : ""
+            }`}
+          >
             {partnersPage.featured.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.08} className="h-full">
                 <SpotlightCard className="h-full">

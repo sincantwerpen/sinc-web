@@ -58,7 +58,7 @@ Op `sinc-web.vercel.app`, op een laptop **én** op een iPhone (Safari) en Androi
 - [ ] **Privacyverklaring**: één adres (nu staan Van Schoonbekestraat én Ijzerenpoortkaai erin), WordPress en
       Google Analytics schrappen (worden niet meer gebruikt), Belgische Gegevensbeschermingsautoriteit (GBA)
       i.p.v. de Nederlandse, Formspree en Vercel vermelden als verwerkers.
-- [ ] Team: LinkedIn + e-mail per persoon, foto + achternaam van Tugce (mag ook na livegang).
+- [ ] Team: LinkedIn + e-mail per persoon (mag ook na livegang).
 - [ ] Contactpagina: nieuwe foto's i.p.v. het team van 2023–24 (mag ook na livegang).
 - [ ] Vercel-plan kiezen: *Hobby* (gratis) is voor niet-commercieel gebruik; als SINC twijfelt → *Pro*.
 
