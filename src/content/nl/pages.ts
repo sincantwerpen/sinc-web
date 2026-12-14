@@ -1,6 +1,11 @@
 // Copy for the inner pages, taken word for word from the current sincantwerpen.be.
 // Change text here, not in the components.
 
+import { allMembers } from "./team";
+
+/** Number of students in the texts below: follows the team list in ./team.ts. */
+const teamSize = allMembers.length;
+
 export type LinkItem = { label: string; href: string };
 
 const pillarImg = (n: string) => `/images/pillars/${n}.webp`;
@@ -35,13 +40,13 @@ export const linkedinCommunity = {
 export const overSinc = {
   eyebrow: "Over SINC",
   title: "De studenten-organisatie voor entrepreneurial minded studenten",
-  lead: "Ons team van 17 gemotiveerde studenten werken het hele jaar samen om jullie te inspireren, informeren, connecteren en activeren rond ondernemerschap.",
+  lead: `Ons team van ${teamSize} gemotiveerde studenten werken het hele jaar samen om jullie te inspireren, informeren, connecteren en activeren rond ondernemerschap.`,
   cta: { label: "Word jij deel van ons team?", href: "/contact" },
   heroPhotos: ["sienna-van-de-merlen", "ilian-costa", "safia-el-mamoun", "babatunde-agunloye", "frie-vermeersch"].map(
     (n) => `/images/team-2026/${n}.jpg`,
   ),
   team: {
-    title: "17 studenten ondernemen, voor meer ondernemer-schap in Antwerpen.",
+    title: `${teamSize} studenten ondernemen, voor meer ondernemer-schap in Antwerpen.`,
     text: "Ons team bestaat uit een diverse groep studenten die zich een jaar lang inzetten voor ondernemerschap in Antwerpen en daarbuiten.",
     cta: { label: "Ontmoet het team", href: "/het-team" },
     image: "/images/team-2026/groepsfoto.jpg",
@@ -151,17 +156,6 @@ export const partnersPage = {
   ] satisfies Partner[] as Partner[],
   featured: [
     {
-      name: "Pitchdrive",
-      logo: "/images/partners/cards/pitchdrive.png",
-      text: "Pitchdrive is een Belgische VC die ambitieuze tech-startups in Europa en Amerika ondersteunt. We bieden niet alleen kapitaal, maar ook strategisch advies en toegang tot een waardevol netwerk. Met een focus op innovatieve technologieën en een datagedreven aanpak, investeren we in bedrijven die klaar zijn voor impact. We werken als partners samen met ondernemers, bieden mentoring, marktexpertise en de tools die nodig zijn voor duurzame groei en succes.",
-      links: [
-        {
-          label: "Ontdek meer",
-          href: "https://pitchdrive.notion.site/Pitchdrive-Startup-Job-Board-9e7c662d71f94423b3b9b2db210bad02?pvs=4",
-        },
-      ],
-    },
-    {
       name: "Xerius",
       logo: "/images/partners/xerius.webp",
       text: "Xerius ondersteunt bij de opstart, wijziging en stopzetting van ondernemingen. We regelen de administratie voor startende zelfstandigen en controleren elk document zorgvuldig. Daarnaast berekenen we sociale bijdragen en informeren we proactief over rechten en plichten. Vanuit 12 kantoren helpen we meer dan 240.000 zelfstandigen en 146.000 vennootschappen. Bij elke stap staat Xerius achter jou.",
@@ -177,7 +171,7 @@ export const partnersPage = {
   others: [
     { name: "The Beacon", logo: "/images/partners/the-beacon.webp", links: [{ label: "Ontdek meer", href: "https://www.thebeacon.eu/" }] },
     { name: "Humgy Cowork", logo: "/images/partners/humgy.webp", links: [{ label: "Ontdek meer", href: "https://www.humgy.com/" }] },
-    { name: "Vlajo", logo: "/images/partners/vlajo.webp", links: [{ label: "Ontdek meer", href: "https://www.vlajo.org/" }] },
+    { name: "Vlajo", logo: "/images/partners/vlajo.svg", links: [{ label: "Ontdek meer", href: "https://www.vlajo.org/" }] },
     { name: "Flexmail", logo: "/images/partners/flexmail.webp", links: [{ label: "Ontdek meer", href: "https://flexmail.be/nl/" }] },
     { name: "StoryChief", logo: "/images/partners/storychief.webp", links: [{ label: "Ontdek meer", href: "https://www.storychief.io/" }] },
     { name: "TakeOffAntwerp × VLAIO", logo: "/images/partners/takeoffantwerp-vlaio.png", links: [{ label: "Ontdek meer", href: "https://www.takeoffantwerp.be/" }] },
@@ -196,7 +190,7 @@ export const contactPage = {
   heroPhotos: [
     "arbina-recica",
     "thibeau-smets",
-    "tugce-cadir",
+    "michelle-vervoort",
     "can-demet",
     "julie-geeraerts",
     "sander-roedig",

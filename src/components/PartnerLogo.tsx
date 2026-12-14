@@ -3,7 +3,7 @@ import { logoRatios } from "@/content/logoRatios";
 
 /**
  * Partner logo sized by area instead of by height: every logo gets about the same visual weight, so
- * square logos (De Cronos Groep, Vlajo) aren't tiny next to wide ones (The Beacon). Capped to the box.
+ * square logos (De Cronos Groep, Stad Antwerpen) aren't tiny next to wide ones (The Beacon). Capped to the box.
  */
 export function PartnerLogo({
   src,

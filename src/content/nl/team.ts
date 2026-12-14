@@ -45,7 +45,6 @@ export const departments: Department[] = [
       { name: "Sienna Van de Merlen", role: "Event Director", photo: photo("sienna-van-de-merlen"), lead: true, email: "sienna.vandemerlen@sincantwerpen.be", linkedin: "https://www.linkedin.com/in/sienna-van-de-merlen/" },
       { name: "Arbina Reçica", role: "Event Manager", photo: photo("arbina-recica"), email: "arbina.reqica@sincantwerpen.be", linkedin: "https://www.linkedin.com/in/arbina-re%C3%A7ica-b2b399405" },
       { name: "Naoufal Basite", role: "Event Manager", photo: photo("naoufal-basite"), email: "naoufal.basite@sincantwerpen.be", linkedin: "https://www.linkedin.com/in/naoufal-basite" },
-      { name: "Tugce Cadir", role: "Event Manager", photo: photo("tugce-cadir"), email: "tugce.cadir@sincantwerpen.be", linkedin: "https://www.linkedin.com/in/tugce-cadir-22b37a36a/" },
     ],
   },
   {

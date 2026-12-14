@@ -100,10 +100,11 @@ assert.equal(
 
 // Merging: a dashboard event replaces the site's own event with the same slug; the rest stays.
 {
-  const ownUpcoming = nl.upcomingEvents[0];
-  const merged = live.withLive(nl, live.liveFor(payload({ events: [event(), event({ id: ownUpcoming?.slug ?? "x", items: { NL: { title: "Uit het dashboard", description: "" } } })] }) as never, "nl"));
+  // Any event of the site itself, so the test doesn't depend on today's date.
+  const own = nl.sincEvents[0];
+  const merged = live.withLive(nl, live.liveFor(payload({ events: [event(), event({ id: own.slug, items: { NL: { title: "Uit het dashboard", description: "" } } })] }) as never, "nl"));
   assert.equal(merged.getEvent("kickoff-2026")?.dashboard?.id, "kickoff-2026");
-  if (ownUpcoming) assert.equal(merged.getEvent(ownUpcoming.slug)?.title, "Uit het dashboard");
+  assert.equal(merged.getEvent(own.slug)?.title, "Uit het dashboard");
   // kickoff is new, the other one replaces the site's own event of that address.
   assert.equal(merged.sincEvents.length, nl.sincEvents.length + 1);
   assert.ok(merged.pastEvents.length >= nl.pastEvents.length - 1, "the archive stays");
@@ -147,7 +148,7 @@ assert.equal(
     links: [{ label: { NL: "Ontdek meer", EN: "Discover more" }, href: { NL: `https://${id}.example/nl`, EN: `https://${id}.example/en` } }],
     ...over,
   });
-  const partners = { main: [partner("cronos", { text: { NL: "", EN: "" } })], featured: [partner("xerius")], others: [partner("vlajo", { links: [], logo: "/images/partners/vlajo.webp", logoRatio: null })] };
+  const partners = { main: [partner("cronos", { text: { NL: "", EN: "" } })], featured: [partner("xerius")], others: [partner("vlajo", { links: [], logo: "/images/partners/vlajo.svg", logoRatio: null })] };
   const nlMerged = live.withLive(nl, live.liveFor(payload({ partners }) as never, "nl"));
   assert.deepEqual(nlMerged.partnersPage.main.map((p) => p.name), ["CRONOS"]);
   assert.equal(nlMerged.partnersPage.main[0].logo, "/api/media/files/partner-logos/22222222-2222-2222-2222-222222222222.png");
@@ -155,7 +156,7 @@ assert.equal(
   assert.equal(nlMerged.partnersPage.main[0].text, undefined, "no text on a main partner");
   assert.equal(nlMerged.partnersPage.featured[0].links[0].href, "https://xerius.example/nl");
   assert.deepEqual(nlMerged.partnersPage.others[0].links, [{ label: "Ontdek meer", href: "https://vlajo.example" }], "logo wall links to the partner's site");
-  assert.equal(nlMerged.partnersPage.others[0].logo, "/images/partners/vlajo.webp", "a website logo stays a website path");
+  assert.equal(nlMerged.partnersPage.others[0].logo, "/images/partners/vlajo.svg", "a website logo stays a website path");
   assert.equal(nlMerged.partnersPage.title, nl.partnersPage.title, "page texts stay the site's");
   assert.deepEqual(nlMerged.partners.logos.map((l) => l.name), ["CRONOS", "XERIUS", "VLAJO"]);
   const en = getContent("en");

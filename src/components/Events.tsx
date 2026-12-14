@@ -71,7 +71,7 @@ export function EmptyEventsCard({ showCta = true }: { showCta?: boolean }) {
 }
 
 export function Events() {
-  const { events, homeEvents } = useT();
+  const { events, homeEvents, sneakPeeks } = useT();
   return (
     <section className="relative py-28 sm:py-40" aria-labelledby="events-title">
       <div className="container-x flex flex-col gap-14 sm:gap-20">
@@ -89,7 +89,8 @@ export function Events() {
         </div>
 
         {homeEvents.length === 0 ? (
-          <EmptyEventsCard />
+          // "No events planned" only when there are no "save the date" cards either.
+          sneakPeeks.length === 0 && <EmptyEventsCard />
         ) : (
           <div className="flex flex-col gap-6">
             {homeEvents.map((e) => (

@@ -2,6 +2,10 @@
 // the site adds /en automatically.
 
 import type { Partner, PrivacyBlock } from "../nl/pages";
+import { allMembers } from "./team";
+
+/** Number of students in the texts below: follows the team list in ../nl/team.ts. */
+const teamSize = allMembers.length;
 
 const pillarImg = (n: string) => `/images/pillars/${n}.webp`;
 
@@ -35,13 +39,13 @@ export const linkedinCommunity = {
 export const overSinc = {
   eyebrow: "About SINC",
   title: "The student organisation for entrepreneurial-minded students",
-  lead: "Our team of 17 motivated students works together all year long to inspire, inform, connect and activate you around entrepreneurship.",
+  lead: `Our team of ${teamSize} motivated students works together all year long to inspire, inform, connect and activate you around entrepreneurship.`,
   cta: { label: "Want to join our team?", href: "/contact" },
   heroPhotos: ["sienna-van-de-merlen", "ilian-costa", "safia-el-mamoun", "babatunde-agunloye", "frie-vermeersch"].map(
     (n) => `/images/team-2026/${n}.jpg`,
   ),
   team: {
-    title: "17 students taking action, for more entrepreneurship in Antwerp.",
+    title: `${teamSize} students taking action, for more entrepreneurship in Antwerp.`,
     text: "Our team is made up of a diverse group of students who dedicate a whole year to entrepreneurship in Antwerp and beyond.",
     cta: { label: "Meet the team", href: "/het-team" },
     image: "/images/team-2026/groepsfoto.jpg",
@@ -139,17 +143,6 @@ export const partnersPage = {
   ] satisfies Partner[],
   featured: [
     {
-      name: "Pitchdrive",
-      logo: "/images/partners/cards/pitchdrive.png",
-      text: "Pitchdrive is a Belgian VC that supports ambitious tech start-ups in Europe and the United States. We offer not only capital, but also strategic advice and access to a valuable network. With a focus on innovative technologies and a data-driven approach, we invest in companies that are ready for impact. We work as partners alongside entrepreneurs, offering mentoring, market expertise and the tools needed for sustainable growth and success.",
-      links: [
-        {
-          label: "Discover more",
-          href: "https://pitchdrive.notion.site/Pitchdrive-Startup-Job-Board-9e7c662d71f94423b3b9b2db210bad02?pvs=4",
-        },
-      ],
-    },
-    {
       name: "Xerius",
       logo: "/images/partners/xerius.webp",
       text: "Xerius provides support when starting, changing or closing a business. We take care of the paperwork for new self-employed professionals and carefully check every document. We also calculate social security contributions and proactively inform you about your rights and obligations. From 12 offices, we help more than 240,000 self-employed professionals and 146,000 companies. At every step, Xerius has your back.",
@@ -165,7 +158,7 @@ export const partnersPage = {
   others: [
     { name: "The Beacon", logo: "/images/partners/the-beacon.webp", links: [{ label: "Discover more", href: "https://www.thebeacon.eu/" }] },
     { name: "Humgy Cowork", logo: "/images/partners/humgy.webp", links: [{ label: "Discover more", href: "https://www.humgy.com/" }] },
-    { name: "Vlajo", logo: "/images/partners/vlajo.webp", links: [{ label: "Discover more", href: "https://www.vlajo.org/" }] },
+    { name: "Vlajo", logo: "/images/partners/vlajo.svg", links: [{ label: "Discover more", href: "https://www.vlajo.org/" }] },
     { name: "Flexmail", logo: "/images/partners/flexmail.webp", links: [{ label: "Discover more", href: "https://flexmail.be/nl/" }] },
     { name: "StoryChief", logo: "/images/partners/storychief.webp", links: [{ label: "Discover more", href: "https://www.storychief.io/" }] },
     { name: "TakeOffAntwerp × VLAIO", logo: "/images/partners/takeoffantwerp-vlaio.png", links: [{ label: "Discover more", href: "https://www.takeoffantwerp.be/" }] },
@@ -184,7 +177,7 @@ export const contactPage = {
   heroPhotos: [
     "arbina-recica",
     "thibeau-smets",
-    "tugce-cadir",
+    "michelle-vervoort",
     "can-demet",
     "julie-geeraerts",
     "sander-roedig",

@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EventsPage() {
-  const { eventsPage, upcomingEvents } = await getT();
+  const { eventsPage, upcomingEvents, sneakPeeks } = await getT();
   return (
     <main>
       <section className="relative isolate overflow-hidden pt-36 sm:pt-44">
@@ -38,7 +38,8 @@ export default async function EventsPage() {
       <section className="relative pt-10 sm:pt-16" aria-label={eventsPage.title}>
         <div className="container-x">
           {upcomingEvents.length === 0 ? (
-            <EmptyEventsCard showCta={false} />
+            // "No events planned" only when there are no "save the date" cards either.
+            sneakPeeks.length === 0 && <EmptyEventsCard showCta={false} />
           ) : (
             <div className="flex flex-col gap-6">
               {upcomingEvents.map((e) => (
@@ -46,7 +47,7 @@ export default async function EventsPage() {
               ))}
             </div>
           )}
-          <div className="mt-10 sm:mt-14">
+          <div className={upcomingEvents.length > 0 ? "mt-10 sm:mt-14" : ""}>
             <SneakPeeks />
           </div>
         </div>
