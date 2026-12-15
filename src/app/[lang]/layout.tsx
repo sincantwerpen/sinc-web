@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
+import { titleFont } from "../fonts";
 import { locales } from "@/i18n";
 import { getLang, getT, renderNow, shortDescription } from "@/content/server";
 import { LangProvider } from "@/components/LangProvider";
@@ -38,7 +39,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLang();
   return (
-    <html lang={lang}>
+    <html lang={lang} className={titleFont.variable}>
       <body>
         <LangProvider lang={lang} now={renderNow()}>
           <SmoothScroll />

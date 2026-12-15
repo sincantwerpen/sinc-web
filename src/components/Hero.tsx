@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -13,109 +13,10 @@ import {
 } from "motion/react";
 import { Button } from "./ui";
 import { useT } from "./LangProvider";
+import { LogoTitle } from "./hero/LogoTitle";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-
-/**
- * "Students for / Innovation & / Cooperation" with S, I, & and C in blue. On scroll the "&" turns
- * into an N, and S, I, N and C glide together into SINC on the third line, then stop dead still.
- * Positions are measured from the rendered letters, so it lines up at every screen size and font.
- */
-function MorphTitle({
-  progress,
-  line3Top,
-}: {
-  progress: MotionValue<number>;
-  /** Receives the page position (px from the top of the document) of the third line, where SINC lands. */
-  line3Top: MotionValue<number>;
-}) {
-  const { hero } = useT();
-  const lines = useRef<(HTMLSpanElement | null)[]>([]);
-  const sRef = useRef<HTMLSpanElement>(null);
-  const iRef = useRef<HTMLSpanElement>(null);
-  const ampRef = useRef<HTMLSpanElement>(null);
-  const nRef = useRef<HTMLSpanElement>(null);
-  const yS = useMotionValue(0); // S: down two lines
-  const yRow2 = useMotionValue(0); // I and &: down one line
-  const xI = useMotionValue(0); // I: right after S
-  const xAmp = useMotionValue(0); // & → N: from its own spot to right after "SI"
-  const xC = useMotionValue(0); // C: right after "SIN"
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const [l1, l2, l3] = lines.current;
-      if (!l1 || !l2 || !l3 || !sRef.current || !iRef.current || !ampRef.current || !nRef.current) return;
-      // offsetWidth ignores transforms (the N starts rotated), so these are the real letter widths.
-      const wS = sRef.current.offsetWidth;
-      const wI = iRef.current.offsetWidth;
-      const wN = nRef.current.offsetWidth;
-      yS.set(l3.offsetTop - l1.offsetTop);
-      yRow2.set(l3.offsetTop - l2.offsetTop);
-      xI.set(wS);
-      xAmp.set(wS + wI - ampRef.current.offsetLeft);
-      xC.set(wS + wI + wN);
-      // The h1 itself is never transformed and is the lines' offsetParent, so this is exact.
-      const h1 = l3.offsetParent as HTMLElement | null;
-      if (h1) line3Top.set(h1.getBoundingClientRect().top + window.scrollY + l3.offsetTop);
-    };
-    measure();
-    document.fonts?.ready.then(measure);
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [yS, yRow2, xI, xAmp, xC, line3Top]);
-
-  const t = useTransform(progress, (v) => easeOutCubic(clamp01(v)));
-  const times = ([v, d]: number[]) => v * d;
-  const sY = useTransform([t, yS], times);
-  const iX = useTransform([t, xI], times);
-  const rowY = useTransform([t, yRow2], times);
-  const ampX = useTransform([t, xAmp], times);
-  const cX = useTransform([t, xC], times);
-  const ampOpacity = useTransform(t, [0.1, 0.45], [1, 0]);
-  const nOpacity = useTransform(t, [0.15, 0.5], [0, 1]);
-  const ampRotate = useTransform(t, [0.1, 0.5], [0, -90]);
-  const nRotate = useTransform(t, [0.15, 0.5], [90, 0]);
-  const restOpacity = useTransform(t, [0, 0.4], [1, 0]);
-  const restX = useTransform(t, [0, 1], [0, 40]);
-
-  const rest = "inline-block whitespace-pre text-cream will-change-[transform,opacity]";
-  const keeper = "inline-block text-blue will-change-transform";
-
-  const lineIn = (i: number) => ({
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 1.1, ease: EASE, delay: 0.25 + i * 0.09 },
-  });
-
-  return (
-    <h1
-      aria-label={hero.title}
-      className="text-display relative flex flex-col text-[clamp(44px,13.4vw,64px)] sm:text-[clamp(50px,8.2vw,124px)] leading-[0.92]"
-    >
-      <motion.span ref={(el) => { lines.current[0] = el; }} className="flex" aria-hidden {...lineIn(0)}>
-        <motion.span ref={sRef} className={keeper} style={{ y: sY }}>S</motion.span>
-        <motion.span className={rest} style={{ opacity: restOpacity, x: restX }}>tudents for</motion.span>
-      </motion.span>
-      <motion.span ref={(el) => { lines.current[1] = el; }} className="relative flex" aria-hidden {...lineIn(1)}>
-        <motion.span ref={iRef} className={keeper} style={{ x: iX, y: rowY }}>I</motion.span>
-        <motion.span className={rest} style={{ opacity: restOpacity, x: restX }}>nnovation </motion.span>
-        <motion.span ref={ampRef} className={`${keeper} relative`} style={{ x: ampX, y: rowY }}>
-          <motion.span className="inline-block will-change-[transform,opacity]" style={{ opacity: ampOpacity, rotate: ampRotate }}>&amp;</motion.span>
-          <motion.span ref={nRef} className="absolute left-0 top-0 inline-block will-change-[transform,opacity]" style={{ opacity: nOpacity, rotate: nRotate }}>
-            N
-          </motion.span>
-        </motion.span>
-      </motion.span>
-      <motion.span ref={(el) => { lines.current[2] = el; }} className="flex" aria-hidden {...lineIn(2)}>
-        <motion.span className={keeper} style={{ x: cX }}>C</motion.span>
-        <motion.span className={rest} style={{ opacity: restOpacity, x: restX }}>ooperation</motion.span>
-      </motion.span>
-    </h1>
-  );
-}
 
 /** Six team portraits that float at different scroll speeds and tilt towards the cursor. */
 function PhotoStack({ scroll }: { scroll: MotionValue<number> }) {
@@ -236,28 +137,6 @@ export function Hero() {
   const { hero } = useT();
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
-  const morph = useMotionValue(0);
-  const line3Top = useMotionValue(0);
-
-  // The letters move with the scroll and must be done while SINC is still clearly on screen:
-  // SINC lands on line 3, so the morph is complete by the time that line has risen to 30% of the
-  // viewport height (well below the top bar). Kept between 160px and 420px of scrolling.
-  useEffect(() => {
-    if (reduce) return;
-    const range = () =>
-      Math.min(420, Math.max(160, line3Top.get() - window.innerHeight * 0.3));
-    const update = () => morph.set(scrollY.get() / range());
-    update();
-    const a = scrollY.on("change", update);
-    const b = line3Top.on("change", update);
-    window.addEventListener("resize", update);
-    return () => {
-      a();
-      b();
-      window.removeEventListener("resize", update);
-    };
-  }, [scrollY, morph, line3Top, reduce]);
-
   const glowY = useTransform(scrollY, [0, 800], [0, 200]);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -287,7 +166,7 @@ export function Hero() {
             {hero.eyebrow}
           </motion.span>
 
-          <MorphTitle progress={morph} line3Top={line3Top} />
+          <LogoTitle scrollY={scrollY} enabled={!reduce} />
 
           <motion.p
             className="max-w-[560px] text-[17px] leading-[1.6] text-cream/70 sm:text-lg"

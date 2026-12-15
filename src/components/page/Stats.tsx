@@ -6,7 +6,8 @@ import { RevealText } from "../ui";
 
 type Stat = { value: number; suffix: string; label: string };
 
-function Counter({ value, suffix }: { value: number; suffix: string }) {
+/** A number that counts up once it scrolls into view. */
+export function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduce = useReducedMotion();
@@ -28,6 +29,9 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
+/** The pillar colours, in pillar order. */
+export const statColours = ["bg-blue text-white", "bg-green text-ink", "bg-purple text-white", "bg-yellow text-ink"];
+
 /** "SINC in cijfers": numbers count up when they scroll into view. */
 export function Stats({ title, stats }: { title: string; stats: Stat[] }) {
   return (
@@ -39,7 +43,7 @@ export function Stats({ title, stats }: { title: string; stats: Stat[] }) {
             <div
               key={s.label}
               className={`flex aspect-square flex-col justify-between rounded-[24px] p-4 sm:rounded-[28px] sm:p-8 ${
-                ["bg-blue text-white", "bg-green text-ink", "bg-purple text-white", "bg-yellow text-ink"][i % 4]
+                statColours[i % 4]
               }`}
             >
               <span className="text-display text-[min(clamp(44px,5.4vw,88px),11vw)]">

@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { Button, Eyebrow, Reveal, RevealText, ArrowIcon } from "./ui";
 import { useLang, useT } from "./LangProvider";
 import { localize } from "@/i18n";
+import { Counter, statColours } from "./page/Stats";
 
 // One colour per pillar, in pillar order: Inspireren blue, Informeren green, Connecteren purple,
 // Activeren yellow (the same colours as in lib/accents.ts).
@@ -18,10 +19,10 @@ const themes = [
 
 // Where the faces are in each photo, so the wide crop on phones doesn't cut off heads.
 const focus: Record<string, string> = {
-  "/images/pillars/inspireren.webp": "45% 22%",
-  "/images/pillars/informeren.webp": "50% 18%",
-  "/images/pillars/connecteren.webp": "55% 15%",
-  "/images/pillars/activeren.webp": "50% 40%",
+  "/images/pillars/inspireren.webp": "30% 38%",
+  "/images/pillars/informeren.webp": "55% 34%",
+  "/images/pillars/connecteren.webp": "50% 32%",
+  "/images/pillars/activeren.webp": "50% 48%",
 };
 
 type Pillar = {
@@ -116,24 +117,38 @@ export function PillarStack({ pillars }: { pillars: Pillar[] }) {
 }
 
 export function Pillars() {
-  const { about } = useT();
+  const { about, overSinc } = useT();
   return (
     <section className="relative py-28 sm:py-40" aria-labelledby="about-title">
       <div className="container-x">
-        <div className="mb-16 grid gap-10 sm:mb-24 lg:grid-cols-[1.7fr_1fr] lg:items-end">
+        <div className="mb-16 grid gap-10 sm:mb-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-6">
             <Eyebrow>{about.eyebrow}</Eyebrow>
             <RevealText
               id="about-title"
               text={about.title}
-              className="text-display max-w-[900px] text-[clamp(40px,5.8vw,88px)]"
+              className="text-display max-w-[900px] text-[clamp(40px,5.8vw,88px)] lg:text-[clamp(56px,4.6vw,80px)]"
             />
+            <Reveal className="flex flex-col items-start gap-7 lg:mt-4" delay={0.15}>
+              <p className="max-w-[560px] text-lg leading-[1.6] text-cream/70">{about.lead}</p>
+              <Button href={about.cta.href} variant="light">
+                {about.cta.label}
+              </Button>
+            </Reveal>
           </div>
-          <Reveal className="flex flex-col items-start gap-7" delay={0.15}>
-            <p className="text-lg leading-[1.6] text-cream/70">{about.lead}</p>
-            <Button href={about.cta.href} variant="light">
-              {about.cta.label}
-            </Button>
+          {/* Desktop: SINC in numbers, so the right side isn't empty. */}
+          <Reveal className="hidden grid-cols-2 gap-3 lg:grid" delay={0.25}>
+            {overSinc.stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex aspect-[6/5] flex-col justify-between rounded-[28px] p-7 xl:p-8 ${statColours[i % 4]}`}
+              >
+                <span className="text-display text-[clamp(48px,4.2vw,76px)]">
+                  <Counter value={s.value} suffix={s.suffix} />
+                </span>
+                <span className="text-lg font-bold leading-tight">{s.label}</span>
+              </div>
+            ))}
           </Reveal>
         </div>
 
