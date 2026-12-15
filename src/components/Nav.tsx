@@ -31,7 +31,11 @@ export function Nav() {
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 40);
-    setHidden(y > 500 && y > prev + 2 && !open);
+    // On the homepage, stay until the title's logo has landed in this bar (hero/LogoTitle.tsx).
+    const logoFlying =
+      !!document.querySelector("[data-hero-title]") &&
+      !document.documentElement.hasAttribute("data-hero-docked");
+    setHidden(y > 500 && y > prev + 2 && !open && !logoFlying);
     if (y < prev - 2) setHidden(false);
   });
 
@@ -77,6 +81,7 @@ export function Nav() {
             <Image
               draggable={false}
               src="/images/brand/sinc-logo-blue.webp"
+              data-nav-logo
               alt="SINC"
               width={466}
               height={196}

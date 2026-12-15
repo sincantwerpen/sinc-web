@@ -87,6 +87,19 @@ html.lenis body {
   hyphens: none;
 }
 
+/* On the homepage the title turns into the logo and flies into the top bar (hero/LogoTitle.tsx).
+   Until it lands there, the top bar has no logo of its own. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-hero-title]):not([data-hero-docked]) [data-nav-logo] {
+    visibility: hidden;
+  }
+}
+
+/* The homepage title (see src/app/fonts.ts). */
+@utility font-title {
+  font-family: var(--font-title), Helvetica, Arial, sans-serif;
+}
+
 @utility container-x {
   width: 100%;
   margin-inline: auto;

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
+import { titleFont } from "../fonts";
 import { notFound } from "next/navigation";
 import { isLang, locales } from "@/i18n";
 import { getLang, getLive, getT, renderNow, shortDescription } from "@/content/server";
@@ -42,7 +43,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const lang = await getLang();
   const live = await getLive(lang);
   return (
-    <html lang={lang}>
+    <html lang={lang} className={titleFont.variable}>
       <body>
         <LangProvider lang={lang} live={live} now={renderNow()}>
           <SmoothScroll />

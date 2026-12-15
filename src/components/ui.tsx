@@ -41,7 +41,14 @@ export function RevealText({
   className?: string;
 }) {
   const reduce = useReducedMotion();
-  const words = text.split(" ");
+  // Words, and the parts of a word after a hyphen ("studenten-", "organisatie"), so a line can also
+  // break there. The space (non-breaking: a normal one would vanish in the boxes) goes after the
+  // last part of a word.
+  const words = text
+    .split(" ")
+    .flatMap((w, wi, all) =>
+      w.split(/(?<=-)/).map((part, pi, parts) => (pi === parts.length - 1 && wi < all.length - 1 ? `${part}\u00a0` : part)),
+    );
   const MotionTag = motion[Tag];
   return (
     <MotionTag
@@ -56,7 +63,6 @@ export function RevealText({
         <span key={i} aria-hidden className="inline-flex overflow-hidden pb-[0.08em] -mb-[0.08em] align-top">
           <motion.span className="inline-block" variants={wordVariants} custom={i}>
             {w}
-            {i < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}
